@@ -4,18 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Osita</title>
-<meta name="description" content="Osita: a survival game about a gang of survivors and their dog. By Osito Games.">
+<meta name="description" content="The dog is cute. The world is not. A survival sandbox in development by Osito Games.">
 <meta property="og:title" content="Osita">
-<meta property="og:description" content="A survival game about a gang of survivors and their dog. By Osito Games.">
+<meta property="og:description" content="The dog is cute. The world is not. In development by Osito Games.">
 <meta property="og:image" content="https://playosita.com/cover.png">
 <meta property="og:type" content="website">
 <style>
-  html, body { margin: 0; height: 100%; background: #1a1410; }
+  html, body { margin: 0; height: 100%; background: #1a1410; overflow: hidden; }
   /* The picture fills the screen; on a narrow (phone) screen it is cut at the sides, keeping Osita in the middle */
-  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  /* The text on the picture, over the dusty sky at the top, with a soft shade behind it so it reads on the clouds */
+  header {
+    position: fixed; left: 0; right: 0; top: 0; padding: 4vh 1rem 8vh; text-align: center; color: #f4e9d8;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(rgba(20, 14, 10, 0.65), rgba(20, 14, 10, 0));
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+  h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 5.5rem); letter-spacing: 0.25em; font-weight: normal; padding-left: 0.25em; }
+  .tagline { margin: 0.3em 0 0; font-size: clamp(1.1rem, 2.6vw, 1.7rem); font-style: italic; }
+  .studio { margin: 0.8em 0 0; font-size: clamp(0.8rem, 1.4vw, 1rem); letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.75; }
 </style>
 </head>
 <body>
 <img src="cover.png" alt="A gang of survivors in a desert camp at dusk, gathered around a small fluffy dog.">
+<header>
+  <h1>OSITA</h1>
+  <p class="tagline">The dog is cute. The world is not.</p>
+  <p class="studio">In development · Osito Games</p>
+</header>
 </body>
 </html>
