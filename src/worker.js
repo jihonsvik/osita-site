@@ -17,9 +17,9 @@ export default {
 
     // Several ranges at once, or a range of an older version of the file: the whole file is a valid answer
     const match = /^bytes=(\d*)-(\d*)$/.exec(range ?? "");
-    const size = Number(headers.get("Content-Length"));
-    if (request.method !== "GET" || !match || (!match[1] && !match[2]) || !size) return whole();
+    if (request.method !== "GET" || !match || (!match[1] && !match[2])) return whole();
     if (ifRange && ifRange !== headers.get("ETag")) return whole();
+    const size = Number(headers.get("Content-Length")) || (await measure(plain, env, headers.get("ETag")));
 
     // "bytes=-500" is the last 500 bytes
     const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
@@ -38,6 +38,18 @@ export default {
     return new Response(body, { status: 206, headers });
   },
 };
+
+// Cloudflare does not always tell the script how large the file is. Then it is read through once and remembered,
+// until the film is replaced (new ETag) or the script is restarted.
+const sizes = new Map();
+async function measure(request, env, etag) {
+  if (!sizes.has(etag)) {
+    let size = 0;
+    for await (const chunk of (await env.ASSETS.fetch(request)).body) size += chunk.byteLength;
+    sizes.set(etag, size);
+  }
+  return sizes.get(etag);
+}
 
 // Passes on bytes start..end of the stream without keeping the file in memory
 function cut(body, start, end, length) {
