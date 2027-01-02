@@ -1,7 +1,11 @@
 {
   "name": "osita-site",
   "compatibility_date": "2025-12-01",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Only the film needs the script; everything else is served as plain files
+    "run_worker_first": ["/osita-campfire.mp4"]
   }
 }
